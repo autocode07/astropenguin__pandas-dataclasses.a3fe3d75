@@ -102,9 +102,6 @@ def get_collection(tp: Any) -> Type[Collection[Any]]:
     """Extract the first collection type from a type hint."""
     tp = deannotate(tp)
 
-    if get_origin(tp) is not Union:
-        raise TypeError(f"{tp!r} was not a union type.")
-
     # flatten union type after deannotation
     tp = Union[get_args(tp)]  # type: ignore
 
