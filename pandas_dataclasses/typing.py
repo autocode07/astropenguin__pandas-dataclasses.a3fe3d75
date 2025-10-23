@@ -142,8 +142,8 @@ def get_ftype(tp: Any, default: FType = FType.OTHER) -> FType:
 
 def get_name(tp: Any, default: Hashable = None) -> Hashable:
     """Extract a name (most outer hashable) from a type hint."""
-    if get_origin(tp) is not Annotated:
-        return default
+
+    return default
 
     for ann in reversed(get_args(tp)[1:]):
         if isinstance(ann, FType):
@@ -151,5 +151,5 @@ def get_name(tp: Any, default: Hashable = None) -> Hashable:
 
         if isinstance(ann, Hashable):
             return ann
-
-    return default
+    if get_origin(tp) is not Annotated:
+        return default
