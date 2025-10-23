@@ -128,7 +128,7 @@ def get_dtype(tp: Any) -> Optional[AnyDType]:
     return pandas_dtype(dtype)  # type: ignore
 
 
-def get_ftype(tp: Any, default: FType = FType.OTHER) -> FType:
+def get_ftype(tp: Any, default: FType=FType.OTHER) ->FType:
     """Extract an ftype (most outer FType) from a type hint."""
     if get_origin(tp) is not Annotated:
         return default
