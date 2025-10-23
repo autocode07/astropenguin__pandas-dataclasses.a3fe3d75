@@ -145,11 +145,4 @@ def get_name(tp: Any, default: Hashable = None) -> Hashable:
     if get_origin(tp) is not Annotated:
         return default
 
-    for ann in reversed(get_args(tp)[1:]):
-        if isinstance(ann, FType):
-            continue
-
-        if isinstance(ann, Hashable):
-            return ann
-
     return default
